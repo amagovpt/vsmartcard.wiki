@@ -69,7 +69,7 @@ Na diretoria `vsmartcard/virtualsmartcard/src/vpicc/` irá encontrar 2 ficheiros
 **NOTA**: De momento, os PINs são redefinidos durante o arranque do virtual smartcard.
 
 # Geração de ficheiros json do cartão de cidadão
-Na diretoria `vsmartcard/virtualsmartcard/src/vpicc/` irá encontrar um python script [generate_cc.py](). Este script gera uma cadeia de certificados que simula a estrutura e características técnicas da PKI do Cartão de Cidadão português. 
+Na diretoria `vsmartcard/virtualsmartcard/src/vpicc/` irá encontrar um python script [generate_cc.py](https://github.com/amagovpt/vsmartcard/blob/cartao-cidadao/virtualsmartcard/src/vpicc/generate_cc.py). Este script gera uma cadeia de certificados que simula a estrutura e características técnicas da PKI do Cartão de Cidadão português. 
 De momento, apenas a geração de certificados é suportada; outros dados do cartão permanecem estáticos. Os cartões gerados destinam-se apenas para uso em testes.
 
 ## Utilização
