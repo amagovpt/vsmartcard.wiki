@@ -1,17 +1,14 @@
-
 # Projeto de Cartão de Cidadão Virtual
 A implementação do cartão de cidadão virtual encontra-se no branch `cartao-cidadao`.
 
 ## Funcionalidades
 Este projeto oferece as seguintes funcionalidades:
-- **Leitura de Dados**: Habilidade de ler dados pessoais, mrz, fotos, etc.
-- **Verificação e Mudança de PINs**: Simule operações de verificação e mudança de PINs de assinatura e autenticação.
-- **Assinatura de Dados**: Capacidade de assinar dados usando o cartão de cidadão virtual.
+- **Leitura de Dados**: Possibilidade de ler dados de identidade, MRZ, foto e notas (CC1).
+- **Verificação e mudança de PINs**: Simule operações de verificação e mudança de PIN de assinatura e autenticação.
+- **Assinatura de Dados**: Capacidade de assinar dados usando chaves controladas pelo utilizador.
 
 ## Cartões
-Todos os dados do cartão virtual (pessoais, foto, certificados, etc) encontram-se em um ficheiro json em base64. Poderá encontrar 2 exemplos aqui:
-- [Cartão Cidadão versão 1 json]()
-- [Cartão Cidadão versão 2 json]()
+Todos os dados do cartão virtual (identidade, foto, certificados, etc) encontram-se num ficheiro json codificados em base64.
 
 # Instalação
 O projeto é baseado no projeto [umbrella vsmartcard](https://github.com/frankmorgner/vsmartcard). Para obter o projeto faça clone do mesmo:
@@ -21,10 +18,9 @@ O projeto é baseado no projeto [umbrella vsmartcard](https://github.com/frankmo
     git checkout cartao-cidadao
     git submodule update --init --recursive
 
-
 ## Windows
-Para instalar o projeto em Windows poderá encontrar os binários na tab de releases. Depois de extrair os binários deverá instalar o vpcd, configurar o mesmo e correr o vpicc.
-Para instalar o vpcd driver deverá:
+Para instalar o projeto em Windows poderá utilizar os binários disponibilizados na secção de releases. Depois de extrair os binários deverá instalar o driver vpcd, configurar o mesmo e correr o programa **vicc**.
+Para instalar o driver vpcd deverá:
 1. Instalar os certificados de teste. Poderá fazê-lo dando double-click em `BixVReader.cer` e adicionar o certificado para a `Trusted Root Certification Authority` e `Trusted Publishers` no computador local (não no *Utilizador Atual*)
 2. Execute o instalador `BixVReaderInstaller.msi`
 
@@ -44,7 +40,7 @@ Na diretoria `virtualsmartcard` (`cd virtualsmartcard`) deverá correr os seguin
     make
     make install
 
-Poderá configurar o nome do virtual reader editando o ficheiro de configuração em `/etc/reader.conf.d/`
+Poderá configurar o nome do _virtual reader_ editando o ficheiro de configuração em `/etc/reader.conf.d/`
 
 ### Dependências
 Recomendamos utilizar [python virtual environments ](https://docs.python.org/3/library/venv.html) para executar o vsmartcard. Poderá fazê-lo da seguinte forma em qualquer diretoria:
@@ -53,27 +49,28 @@ Recomendamos utilizar [python virtual environments ](https://docs.python.org/3/l
     source venv/bin/activate
     pip install -r path/to/vsmartcard/requirements.txt
 
-O ficheiro `vicc` poderá ser encontrado na diretoria `virtualsmartcard/src/vpicc/`. Execute o vicc da seguinte forma:
+O script `vicc` poderá ser encontrado na diretoria `virtualsmartcard/src/vpicc/`. Execute o vicc da seguinte forma:
 
     ./vicc -t {PTEID1 | PTEID2} --pteid-data <card_file>.json
 
 ### Debug em Linux
-Para o caso de necessidade de debug, poderá faze-lo com [debugpy](https://github.com/microsoft/debugpy):
+Para o caso de necessidade de debug, poderá fazê-lo com [debugpy](https://github.com/microsoft/debugpy):
 
     python3 -m debugpy --listen 5678 --wait-for-client ./vicc -v -t PTEID --pteid-data <card_file>.json --pteid_version=2 -vvv
 
 # Cartões de Cidadão
-Na diretoria `vsmartcard/virtualsmartcard/src/vpicc/` irá encontrar 2 ficheiros json contendo dados necessários para emular um cartão de cidadão. Estes ficheiros json não conteem os certificados necessários para simular assinaturas ou autenticação. Poderá gerar os certificados na secção de [geração de certificados](##Geração de ficheiros json do cartão de cidadão).
+Na diretoria `vsmartcard/virtualsmartcard/src/vpicc/` irá encontrar 2 ficheiros json contendo dados necessários para emular um cartão de cidadão. Estes ficheiros json não contêm os certificados necessários para simular assinaturas ou autenticação. Poderá gerar os certificados usando as instruções da próxima secção.
 
-| Cartão | PIN auth | PIN sign |
-| ------ | ------ |------------|
-|  cc1.json  |     1111   |       1234     |
-|  cc2.json  |      1111  |        1234    |
+| Cartão | PIN autenticação | PIN assinatura |
+| ------ | ---------------- | ------------   |
+|  cc1.json  |     1111     |     1234       |
+|  cc2.json  |     1111     |     1234      |
 
 **NOTA**: De momento, os PINs são redefinidos durante o arranque do virtual smartcard.
 
 # Geração de ficheiros json do cartão de cidadão
-Na diretoria `vsmartcard/virtualsmartcard/src/vpicc/` irá encontrar um python script [generate_cc.py](). Este script gera uma cadeia de certificados para um cartão de cidadão português. De momento, apenas a geração de certificados é suportada; outros dados do cartão permanecem estáticos. Os cartões gerados destinam-se apenas para uso em testes.
+Na diretoria `vsmartcard/virtualsmartcard/src/vpicc/` irá encontrar um python script [generate_cc.py](). Este script gera uma cadeia de certificados que simula a estrutura e características técnicas da PKI do Cartão de Cidadão português. 
+De momento, apenas a geração de certificados é suportada; outros dados do cartão permanecem estáticos. Os cartões gerados destinam-se apenas para uso em testes.
 
 ## Utilização
 
@@ -102,11 +99,11 @@ O script é simples de utilizar, requerendo apenas 3 parâmetros:
     -o: Especifica o caminho para o ficheiro json output onde os dados os novos dados gerados serão escritos. Se não fornecido, a saída será para card.json.
     -r (Opcional): Especifica o caminho para o qual irá ser exportado o certificado raiz. 
 
-Gerar certificados para a versão 1 do cc:
+Gerar certificados para a versão 1 do CC:
 
     python3 generate_cc.py -o cc1.json --pteid_version=cc1
 
 
-Gerar certificados para a versão 2 do cc:
+Gerar certificados para a versão 2 do CC:
 
     python3 generate_cc.py -o cc2.json --pteid_version=cc2
